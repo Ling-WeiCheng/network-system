@@ -1,0 +1,85 @@
+:root {
+  --primary-color: #00f3ff;
+  --secondary-color: #0066ff;
+  --bg-color: #050a15;
+  --panel-bg: rgba(10, 25, 45, 0.7);
+  --panel-border: rgba(0, 243, 255, 0.3);
+  --text-main: #ffffff;
+  --text-dim: #a0c0d0;
+  --danger: #ff3333;
+  --warning: #ffaa00;
+  --success: #00ff66;
+  
+  font-family: 'Rajdhani', 'Segoe UI', sans-serif; /* 建议引入科技感字体 */
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden; /* 防止整个页面出现滚动条 */
+  background-color: var(--bg-color);
+  color: var(--text-main);
+}
+
+#app {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 修复主内容区域滚动问题 */
+.main-content {
+  overflow: auto; /* 允许水平和垂直滚动 */
+  flex: 1; /* 自动占据剩余高度 */
+  min-height: 0; /* 关键：配合 flex: 1 使用，防止被内容撑开 */
+  position: relative;
+}
+
+/* 全局滚动条美化 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(0,0,0,0.2);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--secondary-color);
+  border-radius: 3px;
+}
+
+/* 通用科技感卡片样式 */
+.tech-card {
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  box-shadow: 0 0 15px rgba(0, 243, 255, 0.1);
+  backdrop-filter: blur(10px);
+  position: relative;
+  overflow: hidden;
+}
+
+/* 切角效果 */
+.tech-border-corner {
+  clip-path: polygon(
+    0 10px, 10px 0, 
+    100% 0, 100% calc(100% - 10px), 
+    calc(100% - 10px) 100%, 
+    0 100%
+  );
+}
+
+/* 标题样式 */
+.tech-title {
+  font-size: 18px;
+  font-weight: bold;
+  color: var(--primary-color);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-left: 4px solid var(--primary-color);
+  padding-left: 10px;
+  margin-bottom: 15px;
+  background: linear-gradient(90deg, rgba(0, 243, 255, 0.1), transparent);
+}
